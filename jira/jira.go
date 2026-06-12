@@ -2,7 +2,6 @@ package jira
 
 import (
 	"bytes"
-	"encoding/base64"
 	"encoding/json"
 	"github.com/pkg/errors"
 	"github.com/rs/zerolog/log"
@@ -28,8 +27,7 @@ func (jira *Jira) CreateRequest(method, url string, body io.Reader) (*http.Reque
 	}
 	req.Header.Add("Accept", "application/json")
 	req.Header.Add("Content-Type", "application/json")
-	basicAuth := jira.getUser() + ":" + jira.getToken()
-	req.Header.Add("Authorization", "Basic "+base64.StdEncoding.EncodeToString([]byte(basicAuth)))
+	req.Header.Add("Authorization", "Bearer " + jira.getToken())
 	return req, nil
 }
 
